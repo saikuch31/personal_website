@@ -1,243 +1,303 @@
+import Image from "next/image";
+
+const education = {
+  school: "Villanova University",
+  degree: "Bachelor of Science, Computer Science",
+  minors: "Cognitive Science, Philosophy",
+  location: "Villanova, PA",
+  timeframe: "August 2022 - May 2026",
+  coursework: [
+    "Algorithms and Data Structures",
+    "Software Engineering",
+    "Database Systems",
+    "Machine Learning",
+  ],
+};
+
+const experiences = [
+  {
+    role: "Software Engineer Intern",
+    company: "Granite Telecommunications",
+    location: "Quincy, MA",
+    timeframe: "June 2025 - August 2025",
+    highlights: [
+      "Developed an LLM-driven ticket automation system using Python, LangGraph, and DSPy to extract, classify, and troubleshoot service tickets, improving efficiency by 80%.",
+      "Automated ticket creation and extraction on customer portals with Stagehand SDK and REST APIs, and implemented observability and tracing using OpenLit.",
+      "Contributed to a scalable pipeline with Kafka and PostgreSQL to support real-time data processing and storage.",
+    ],
+    skills: [
+      "Python",
+      "LangGraph",
+      "DSPy",
+      "Stagehand SDK",
+      "REST APIs",
+      "OpenLit",
+      "Kafka",
+      "PostgreSQL",
+    ],
+  },
+  {
+    role: "AI/ML and Data Science Intern",
+    company: "Dhanush InfoTech",
+    location: "Hyderabad, TS, India",
+    timeframe: "June 2024 - August 2024",
+    highlights: [
+      "Developed a speech recognition data entry system using Python and Django that captured voice input and increased data entry speed by 60% with 80% accuracy across 10 English accents.",
+      "Built a face recognition attendance tracker with Python, Flask, and SQLite, automating check-ins across multiple office floors and streamlining timekeeping by over 70%.",
+      "Designed a secure hospital management system for 90+ employees with role-based access and CSRF protection.",
+    ],
+    skills: [
+      "Python",
+      "Django",
+      "Flask",
+      "SQLite",
+      "Speech Recognition",
+      "Computer Vision",
+      "Role-Based Access Control",
+      "CSRF Protection",
+    ],
+  },
+  {
+    role: "Teaching Assistant",
+    company: "Villanova University",
+    location: "Villanova, PA",
+    timeframe: "August 2024 - Present",
+    highlights: [
+      "Assisted teaching CSC 2053: Platform-Based Computing, covering React, Python, and front-end engineering.",
+      "Assisted teaching CSC 1051: Algorithms and Data Structures I, covering the fundamentals of programming in Java.",
+      "Held weekly office hours for both classes to help mentor and review with 60+ students.",
+    ],
+    skills: [
+      "React",
+      "Python",
+      "Java",
+      "Algorithms",
+      "Data Structures",
+      "Teaching",
+      "Mentorship",
+    ],
+  },
+];
+
+const projects = [
+  {
+    title: "Workout Monitor",
+    timeframe: "December 2025",
+    type: "Personal Project",
+    stack: ["React", "Next.js", "Tailwind CSS"],
+    summary:
+      "A full-stack workout tracking application with progressive analytics by muscle group and recommendation logic for targeted training.",
+  },
+  {
+    title: "Villanova Marketplace",
+    timeframe: "August 2022 - August 2024",
+    type: "Academic Project",
+    stack: ["Java", "Spring Boot", "AngularJS", "SQL", "Git", "JUnit"],
+    summary:
+      "Built backend classes and Spring Boot APIs with tests while leading Agile development, mentoring members, and shipping wishlist functionality on top of a SQL-backed application.",
+  },
+  {
+    title: "HBO Max Inventory Optimization",
+    timeframe: "November 2024 - December 2024",
+    type: "Academic Project",
+    stack: ["Python", "Machine Learning", "Random Forest", "XGBoost"],
+    summary:
+      "Used machine learning, feature engineering, and evaluation workflows to identify content factors tied to retention and improve streaming content strategy.",
+  },
+];
+
+const technicalSkills = {
+  languages: ["Python", "Java", "SQL", "HTML/CSS", "JavaScript"],
+  tools: ["AWS", "Postman", "Git", "Docker", "Jira"],
+  frameworks: [
+    "Django",
+    "Flask",
+    "Spring Boot",
+    "ReactJS",
+    "NextJS",
+    "FastAPI",
+  ],
+};
+
+const extracurriculars = [
+  {
+    title: "Vice President, Community Outreach",
+    organization: "VU SAMOSA",
+    timeframe: "August 2023 - Present",
+    detail:
+      "Organized a fall show involving 10+ universities, engaged 700+ attendees, and raised money for UNICEF support initiatives in India.",
+  },
+  {
+    title: "Executive Member",
+    organization: "VU Programming Team",
+    timeframe: "August 2023 - Present",
+    detail:
+      "Strengthened expertise in algorithms, complexity analysis, and competitive programming through regular LeetCode and Kattis practice.",
+  },
+  {
+    title: "Inclusion Committee Member",
+    organization: "VU Special Olympics",
+    timeframe: "August 2022 - Present",
+    detail:
+      "Served on the Healthy Athletes Committee for Villanova University Special Olympics Fall Fest, the largest annual student-run Special Olympics event in the world.",
+  },
+];
+
 export default function Home() {
   return (
-    <div id="top" className="grid gap-20">
-      <section id="intro" className="grid gap-8">
-        <div className="grid gap-4">
-          <p className="text-xs uppercase tracking-[0.4em] text-sky-300">
-            Introduction
-          </p>
-          <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            A quick snapshot.
-          </h1>
-        </div>
-        <div className="grid gap-6 md:grid-cols-[220px_1fr] md:items-start">
-          <div className="flex items-center justify-center">
-            <div className="h-[220px] w-[220px] overflow-hidden rounded-3xl border border-white/15 bg-white/5">
-              <img
+    <div id="top" className="grid gap-16">
+      <section className="grid gap-8">
+        <div className="grid gap-6 sm:grid-cols-[220px_1fr] sm:items-start">
+          <div className="flex justify-center sm:justify-start">
+            <div className="h-[220px] w-[220px] overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <Image
                 src="/headshot.jpg"
                 alt="Headshot"
+                width={220}
+                height={220}
                 className="h-full w-full object-cover"
               />
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-            <p className="text-lg leading-relaxed text-zinc-300">
-              I’m a product-focused engineer with a love for clean interfaces,
-              thoughtful systems, and stories that connect people to technology.
-              I build with intention, balancing precision with warmth.
+          <div className="grid gap-4">
+            <p className="text-sm text-zinc-400">Computer Science Student</p>
+            <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">
+              Building software across product, data, and machine learning.
+            </h1>
+            <p className="max-w-2xl text-lg leading-relaxed text-zinc-300">
+              I&apos;m a Villanova computer science student with internship
+              experience in software engineering and applied AI/ML. My work
+              spans full-stack product development, data systems, and practical
+              machine learning.
             </p>
-            <p className="mt-4 text-sm uppercase tracking-[0.25em] text-zinc-400">
-              Based in Your City · Open to collaboration
+            <p className="text-sm text-zinc-400">{education.location}</p>
+          </div>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <p className="text-sm font-medium text-white">Languages</p>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+              {technicalSkills.languages.join(", ")}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <p className="text-sm font-medium text-white">Tools</p>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+              {technicalSkills.tools.join(", ")}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <p className="text-sm font-medium text-white">Frameworks</p>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+              {technicalSkills.frameworks.join(", ")}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="grid gap-8">
-        <p className="text-xs uppercase tracking-[0.4em] text-cyan-300">
-          Design · Engineering · Story
-        </p>
-        <h1 className="text-4xl font-semibold leading-tight text-white sm:text-6xl">
-          I build crisp, human-centered products that feel inevitable.
-        </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-zinc-300">
-          This is a living space for my projects, background, and writing. I
-          focus on product strategy, thoughtful UI, and the systems that make
-          teams faster.
-        </p>
-        <div className="flex flex-wrap gap-4 text-sm uppercase tracking-[0.25em]">
-          <a
-            className="rounded-full border border-cyan-400/60 px-5 py-3 text-cyan-100 transition hover:border-cyan-200 hover:text-white"
-            href="/about"
-          >
-            Read My Story
-          </a>
-          <a
-            className="rounded-full border border-orange-400/60 px-5 py-3 text-orange-100 transition hover:border-orange-200 hover:text-white"
-            href="/experience"
-          >
-            View Experience
-          </a>
-          <a
-            className="rounded-full border border-white/20 px-5 py-3 text-zinc-200 transition hover:border-white/50 hover:text-white"
-            href="/education"
-          >
-            Education
-          </a>
+      <section id="education" className="grid gap-6">
+        <div className="grid gap-3">
+          <p className="text-sm text-zinc-400">Education</p>
+          <h2 className="text-3xl font-semibold text-white sm:text-4xl">
+            {education.school}
+          </h2>
+          <p className="max-w-2xl text-lg text-zinc-300">
+            {education.degree} with minors in {education.minors}.
+          </p>
         </div>
-      </section>
-
-      <section className="grid gap-6">
-        <h2 className="text-sm uppercase tracking-[0.35em] text-zinc-400">
-          Highlights
-        </h2>
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              title: "Product Vision",
-              body: "I shape product narratives from fuzzy problem statements to crisp launch plans.",
-            },
-            {
-              title: "UI Systems",
-              body: "Design systems, motion, and layout mechanics that scale without losing personality.",
-            },
-            {
-              title: "Teams & Delivery",
-              body: "Roadmaps, rituals, and tight feedback loops that ship meaningful work.",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.35)]"
-            >
-              <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                {item.body}
-              </p>
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-semibold text-white">
+                {education.degree}
+              </h3>
+              <p className="mt-1 text-sm text-zinc-400">{education.location}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="about" className="grid gap-8 pt-8">
-        <div className="grid gap-4">
-          <p className="text-xs uppercase tracking-[0.4em] text-cyan-300">
-            About
+            <p className="text-sm text-zinc-400">{education.timeframe}</p>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+            Minors: {education.minors}
           </p>
-          <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            I combine product thinking with craft-forward engineering.
-          </h2>
-          <p className="max-w-2xl text-lg leading-relaxed text-zinc-300">
-            I focus on building interfaces and experiences that feel effortless
-            and intentional. I care deeply about the story behind the work, the
-            people who use it, and the systems that keep it reliable.
-          </p>
-        </div>
-        <div className="grid gap-4 rounded-2xl border border-white/10 bg-white/5 p-8">
-          <h3 className="text-sm uppercase tracking-[0.35em] text-zinc-400">
-            What I Value
-          </h3>
-          <div className="grid gap-3 text-sm leading-relaxed text-zinc-300">
-            <p>Clarity over cleverness. Reduce the cognitive load.</p>
-            <p>Momentum over perfection. Ship, learn, and refine.</p>
-            <p>Depth over noise. Focus on what matters to real people.</p>
+          <p className="mt-4 text-sm text-zinc-400">Related Coursework</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {education.coursework.map((course) => (
+              <span
+                key={course}
+                className="rounded-full border border-white/15 px-3 py-1 text-sm text-zinc-300"
+              >
+                {course}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="experience" className="grid gap-8 pt-8">
-        <div className="grid gap-4">
-          <p className="text-xs uppercase tracking-[0.4em] text-orange-300">
-            Experience
-          </p>
-          <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            Work that merges strategy, design, and execution.
+      <section id="experience" className="grid gap-6">
+        <div className="grid gap-3">
+          <p className="text-sm text-zinc-400">Experience</p>
+          <h2 className="text-3xl font-semibold text-white sm:text-4xl">
+            Internship and teaching experience.
           </h2>
-          <p className="max-w-2xl text-lg leading-relaxed text-zinc-300">
-            I move between zero-to-one and scale-up moments, ensuring product
-            direction stays clear while delivery stays sharp.
-          </p>
         </div>
         <div className="grid gap-6">
-          {[
-            {
-              role: "Product Engineer",
-              company: "Company Name",
-              timeframe: "2024 — Present",
-              focus:
-                "Leading interface architecture, design systems, and flagship launches.",
-            },
-            {
-              role: "Frontend Developer",
-              company: "Studio Name",
-              timeframe: "2022 — 2024",
-              focus:
-                "Built high-touch marketing sites and interactive product experiences.",
-            },
-            {
-              role: "Design Technologist",
-              company: "Agency Name",
-              timeframe: "2020 — 2022",
-              focus:
-                "Prototyped product directions and bridged design intent to production.",
-            },
-          ].map((item) => (
+          {experiences.map((item) => (
             <div
               key={`${item.role}-${item.company}`}
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-[0_20px_70px_rgba(0,0,0,0.3)]"
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h3 className="text-xl font-semibold text-white">
                     {item.role}
                   </h3>
-                  <p className="text-sm uppercase tracking-[0.3em] text-zinc-400">
-                    {item.company}
-                  </p>
+                  <p className="mt-1 text-sm text-zinc-400">{item.company}</p>
+                  <p className="mt-1 text-sm text-zinc-400">{item.location}</p>
                 </div>
-                <p className="text-xs uppercase tracking-[0.25em] text-zinc-400">
-                  {item.timeframe}
-                </p>
+                <p className="text-sm text-zinc-400">{item.timeframe}</p>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-300">
-                {item.focus}
-              </p>
+              <ul className="mt-4 grid gap-2 text-sm leading-relaxed text-zinc-300">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight} className="ml-5 list-disc">
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+              <div className="pointer-events-none absolute inset-0 bg-[#101216]/95 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
+              <div className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-4 p-6 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                <p className="text-sm text-zinc-300">Skills Learned</p>
+                <div className="flex flex-wrap gap-2">
+                  {item.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full border border-white/20 px-3 py-1 text-sm text-zinc-200"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="projects" className="grid gap-8 pt-8">
-        <div className="grid gap-4">
-          <p className="text-xs uppercase tracking-[0.4em] text-fuchsia-300">
-            Projects
-          </p>
-          <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            Personal and academic work with real-world impact.
+      <section id="projects" className="grid gap-6">
+        <div className="grid gap-3">
+          <p className="text-sm text-zinc-400">Projects</p>
+          <h2 className="text-3xl font-semibold text-white sm:text-4xl">
+            Selected academic and personal work.
           </h2>
-          <p className="max-w-2xl text-lg leading-relaxed text-zinc-300">
-            A snapshot of the things I’ve built, explored, and shipped.
-          </p>
         </div>
-
         <div className="grid gap-6 md:grid-cols-2">
-          {[
-            {
-              title: "Atlas Lab",
-              type: "Personal Project",
-              stack: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
-              summary:
-                "A lightweight platform for capturing and organizing research notes with fast search.",
-            },
-            {
-              title: "Pulse Tracker",
-              type: "Academic Project",
-              stack: ["React", "D3.js", "Node", "PostgreSQL"],
-              summary:
-                "A data visualization dashboard for real-time physiological signals in lab studies.",
-            },
-            {
-              title: "Drift Studio",
-              type: "Personal Project",
-              stack: ["Framer Motion", "Next.js", "MDX"],
-              summary:
-                "A portfolio system that blends storytelling with interactive motion design.",
-            },
-            {
-              title: "Civic Lens",
-              type: "Academic Project",
-              stack: ["Python", "Flask", "Leaflet", "SQLite"],
-              summary:
-                "A geospatial map that surfaces urban equity data for public policy research.",
-            },
-          ].map((project) => (
+          {projects.map((project) => (
             <article
               key={project.title}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 shadow-[0_20px_70px_rgba(0,0,0,0.3)]"
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6"
             >
-              <div className="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-zinc-400">
+              <div className="flex items-center justify-between text-sm text-zinc-400">
                 <span>{project.type}</span>
-                <span>View Details</span>
+                <span>{project.timeframe}</span>
               </div>
               <h3 className="mt-4 text-xl font-semibold text-white">
                 {project.title}
@@ -246,16 +306,14 @@ export default function Home() {
                 {project.summary}
               </p>
 
-              <div className="pointer-events-none absolute inset-0 bg-[#0f1115]/95 opacity-0 transition duration-300 group-hover:opacity-100" />
-              <div className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-4 p-6 opacity-0 transition duration-300 group-hover:opacity-100">
-                <p className="text-xs uppercase tracking-[0.35em] text-fuchsia-200">
-                  Tech Stack
-                </p>
+              <div className="pointer-events-none absolute inset-0 bg-[#101216]/95 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
+              <div className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-4 p-6 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                <p className="text-sm text-zinc-300">Tech Stack</p>
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-full border border-fuchsia-300/30 px-3 py-1 text-xs uppercase tracking-[0.2em] text-fuchsia-100"
+                      className="rounded-full border border-white/20 px-3 py-1 text-sm text-zinc-200"
                     >
                       {tool}
                     </span>
@@ -270,52 +328,29 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="education" className="grid gap-8 pt-8">
-        <div className="grid gap-4">
-          <p className="text-xs uppercase tracking-[0.4em] text-emerald-300">
-            Education
-          </p>
-          <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
-            Always learning, always refining.
+      <section className="grid gap-6">
+        <div className="grid gap-3">
+          <p className="text-sm text-zinc-400">Extracurriculars</p>
+          <h2 className="text-3xl font-semibold text-white sm:text-4xl">
+            Leadership and community involvement.
           </h2>
-          <p className="max-w-2xl text-lg leading-relaxed text-zinc-300">
-            I have a mix of formal education and self-directed learning that
-            keeps me grounded in fundamentals and sharp on modern practice.
-          </p>
         </div>
         <div className="grid gap-6">
-          {[
-            {
-              program: "B.S. Computer Science",
-              school: "University Name",
-              timeframe: "2016 — 2020",
-              detail:
-                "Focus on human-computer interaction and web systems.",
-            },
-            {
-              program: "Design Leadership Certificate",
-              school: "Institute Name",
-              timeframe: "2021",
-              detail:
-                "Product strategy, storytelling, and cross-functional alignment.",
-            },
-          ].map((item) => (
+          {extracurriculars.map((item) => (
             <div
-              key={`${item.program}-${item.school}`}
+              key={`${item.title}-${item.organization}`}
               className="rounded-2xl border border-white/10 bg-white/5 p-6"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h3 className="text-xl font-semibold text-white">
-                    {item.program}
+                    {item.title}
                   </h3>
-                  <p className="text-sm uppercase tracking-[0.3em] text-zinc-400">
-                    {item.school}
+                  <p className="mt-1 text-sm text-zinc-400">
+                    {item.organization}
                   </p>
                 </div>
-                <p className="text-xs uppercase tracking-[0.25em] text-zinc-400">
-                  {item.timeframe}
-                </p>
+                <p className="text-sm text-zinc-400">{item.timeframe}</p>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-zinc-300">
                 {item.detail}
